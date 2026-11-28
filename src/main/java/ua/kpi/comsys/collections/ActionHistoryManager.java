@@ -2,6 +2,8 @@ package ua.kpi.comsys.collections;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ActionHistoryManager {
 
@@ -24,5 +26,25 @@ public class ActionHistoryManager {
         if (history.size() > maxCapacity) {
             history.removeLast();
         }
+    }
+
+    public String undo() {
+        return history.pollFirst();
+    }
+
+    public String peekRecentAction() {
+        return history.peekFirst();
+    }
+
+    public List<String> getHistory() {
+        return new ArrayList<>(history);
+    }
+
+    public int getHistorySize() {
+        return history.size();
+    }
+
+    public void clear() {
+        history.clear();
     }
 }
