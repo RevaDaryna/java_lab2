@@ -15,4 +15,14 @@ public class ActionHistoryManager {
         this.maxCapacity = maxCapacity;
         this.history = new ArrayDeque<>();
     }
+
+    public void performAction(String action) {
+        if (action == null || action.isBlank()) {
+            throw new IllegalArgumentException("Action cannot be null or blank");
+        }
+        history.addFirst(action);
+        if (history.size() > maxCapacity) {
+            history.removeLast();
+        }
+    }
 }
